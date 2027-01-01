@@ -1,6 +1,6 @@
 # news-pool
 
-Collects news for the iPhone widget "Filtered News". Once an hour a GitHub Action reads every feed in `feeds.json`, pools the stories, merges repeats and publishes one file, `news.json`. The widget reads that file; Claude scores and filters the stories there.
+Collects news for the iPhone widget "Filtered News". Every 5 hours a GitHub Action reads every feed in `feeds.json`, pools the stories, merges repeats and publishes one file, `news.json`. The widget reads that file; Claude scores and filters the stories there.
 
 - **Add or remove an outlet:** edit `feeds.json`. `cat` is the likely category: World, EU, Germany, Slovakia, AI or Science. Claude can move a story to another one.
 - **Run it now:** Actions → Collect news → Run workflow. The log lists how many recent stories each feed gave, and which feeds failed.
