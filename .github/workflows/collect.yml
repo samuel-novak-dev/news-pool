@@ -1,0 +1,37 @@
+name: Collect news
+
+on:
+  schedule:
+    - cron: "17 * * * *" # every hour, away from the busy full hour
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest
+      - name: Collect and pool the feeds
+        run: python3 collect.py public/news.json
+        env:
+          LAST_FILE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/news.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4
